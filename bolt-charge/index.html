@@ -13,5 +13,5 @@ function updateSettings(){const p=Object.fromEntries(keys.map(k=>[k,el(k).valueA
 try{const p=JSON.parse(localStorage.getItem('bolt-charge-settings'));if(p&&valid(p))settings=Object.fromEntries(keys.map(k=>[k,p[k]]));const v=localStorage.getItem('bolt-charge-soc');if(v!==null&&Number.isFinite(+v))soc.value=Math.max(0,Math.min(100,+v));}catch(e){}
 renderSettings();calc(+soc.value);keys.forEach(k=>el(k).addEventListener('input',updateSettings));el('reset').addEventListener('click',()=>{settings={...defaults};renderSettings();updateSettings()});
 soc.addEventListener('input',()=>{if(soc.value!==''&&soc.validity.valid)calc(+soc.value)});soc.addEventListener('change',()=>{if(soc.value===''||!Number.isFinite(+soc.value))soc.value=slider.value;else soc.value=Math.max(0,Math.min(100,+soc.value));calc(+soc.value)});slider.addEventListener('input',()=>{soc.value=slider.value;calc(+slider.value)});
-
+if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(regs=>{for(const reg of regs){if(new URL(reg.scope).pathname==="/bolt-logger/bolt-charge/")reg.unregister();}}).catch(()=>{});}
 </script></body></html>

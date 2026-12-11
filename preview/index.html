@@ -52,5 +52,6 @@ $('restore').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5e6)throw Error('Backup too large');const data=JSON.parse(await file.text());if(data.version!==1)throw Error('Unsupported backup version');const imported=check(data.snapshots);if(!confirm('Merge '+imported.length+' snapshots into your existing history?'))return;const byTime=new Map(snapshots.map(s=>[s.time,s]));for(const s of imported)if(!byTime.has(s.time))byTime.set(s.time,s);snapshots=[...byTime.values()];persist();render();$('feedback').textContent='Backup imported.'}catch(err){$('feedback').textContent=err.message}finally{e.target.value=''}};
 $('clear').onclick=()=>{if(confirm('Delete all Bolt Charge Intelligence snapshots on this device? Existing legacy app data will remain.')){snapshots=[];persist();render()}};
 
+if('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(()=>{});
 render();
 </script></body></html>
